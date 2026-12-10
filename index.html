@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#168bea">
+
 <title>Doodle Jump | Group 5 Challenge</title>
 
 <style>
@@ -15,7 +16,6 @@
   --yellow: #ffd43b;
   --green: #8de35d;
   --paper: #fffdf4;
-  --blue: #79cfff;
 }
 
 * {
@@ -28,13 +28,9 @@ body {
   color: var(--ink);
   font-family: 'Nunito', sans-serif;
 
-  /* Doodle Jump pixel background */
   background-color: #168bea;
   background-image:
-    linear-gradient(
-      rgba(20, 100, 190, 0.12),
-      rgba(20, 100, 190, 0.12)
-    ),
+    linear-gradient(rgba(20,100,190,0.12),rgba(20,100,190,0.12)),
     url("./assets/doodle-background.png");
 
   background-size: cover;
@@ -82,7 +78,6 @@ h1 {
   border-radius: 999px;
   box-shadow: 0 5px var(--ink);
   font: 800 clamp(17px, 2.5vw, 23px) 'Baloo 2';
-  transform: rotate(-1deg);
 }
 
 .pill {
@@ -106,19 +101,16 @@ h1 {
 .f3 { right: 13%; bottom: 8px; }
 
 @keyframes bob {
-  50% {
-    transform: translateY(-9px) rotate(8deg);
-  }
+  50% { transform: translateY(-9px) rotate(8deg); }
 }
 
 /* PANELS */
 
 .panel {
-  background: rgba(255, 253, 244, 0.97);
+  background: rgba(255,253,244,0.97);
   border: 4px solid var(--ink);
   border-radius: 24px;
-  box-shadow: 0 7px 0 #17243b35,
-              0 12px 24px #17243b25;
+  box-shadow: 0 7px 0 #17243b35, 0 12px 24px #17243b25;
   overflow: hidden;
   margin-top: 18px;
 }
@@ -132,7 +124,7 @@ h1 {
 }
 
 .panel-head h2 {
-  font: 800 clamp(21px, 3vw, 28px) 'Baloo 2';
+  font: 800 clamp(21px,3vw,28px) 'Baloo 2';
   margin: 0;
 }
 
@@ -143,6 +135,8 @@ h1 {
 .yellow { background: var(--yellow); }
 .green { background: var(--green); }
 .pink { background: #ffb6d5; }
+.blue { background: #a6dcff; }
+.purple { background: #d9c2ff; }
 
 .panel-body {
   padding: 16px;
@@ -155,7 +149,7 @@ h1 {
   max-width: 760px;
 }
 
-/* GROUP FORM */
+/* INPUTS */
 
 .group-form-top {
   display: grid;
@@ -201,13 +195,13 @@ input:focus {
 
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 8px 14px;
 }
 
 .member-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 112px;
+  grid-template-columns: 32px minmax(0,1fr) 112px;
   gap: 7px;
   align-items: center;
   background: #f0f9ff;
@@ -245,6 +239,8 @@ input:focus {
   color: #155c9b;
 }
 
+/* BUTTONS */
+
 .submit {
   width: 100%;
   border: 3px solid var(--ink);
@@ -262,6 +258,21 @@ input:focus {
   transform: translateY(-2px);
 }
 
+.add-member {
+  border: 2px solid #145a9c;
+  background: #d9f1ff;
+  color: #145a9c;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font: 900 14px Nunito;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-member:hover {
+  background: #bce6ff;
+}
+
 .hint {
   font-size: 13px;
   color: #64748b;
@@ -273,7 +284,7 @@ input:focus {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 12px;
   margin-top: 18px;
 }
@@ -300,7 +311,7 @@ input:focus {
   text-transform: uppercase;
 }
 
-/* LEADERBOARD */
+/* TABLES */
 
 .table-wrap {
   overflow-x: auto;
@@ -374,7 +385,7 @@ td.score {
   font-weight: 800;
 }
 
-/* GROUP SCORE GRAPH */
+/* GRAPHS */
 
 .chart-list {
   display: flex;
@@ -385,7 +396,7 @@ td.score {
 
 .bar-row {
   display: grid;
-  grid-template-columns: minmax(90px, 155px) minmax(0, 1fr) 74px;
+  grid-template-columns: minmax(90px,155px) minmax(0,1fr) 74px;
   gap: 10px;
   align-items: center;
 }
@@ -393,6 +404,13 @@ td.score {
 .bar-name {
   font-weight: 900;
   overflow-wrap: anywhere;
+}
+
+.bar-subtitle {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .bar-track {
@@ -406,19 +424,52 @@ td.score {
 .bar-fill {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #54b8f4, #8de35d, #ffd43b);
+  background: linear-gradient(90deg,#54b8f4,#8de35d,#ffd43b);
   border-right: 2px solid var(--ink);
   transition: width 0.45s ease;
   border-radius: 999px;
+}
+
+.bar-fill.individual {
+  background: linear-gradient(90deg,#b68aff,#ff83c5,#ffd43b);
+}
+
+.bar-fill.champion {
+  background: linear-gradient(90deg,#ffb52e,#ffe45c);
 }
 
 .bar-value {
   font-weight: 900;
   text-align: right;
   color: #145a9c;
+  white-space: nowrap;
 }
 
-/* BUTTONS */
+.champion-box {
+  background: #fff2bd;
+  border: 2px dashed #d7a81d;
+  border-radius: 16px;
+  padding: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.champion-box .crown {
+  font-size: 35px;
+}
+
+.champion-box strong {
+  display: block;
+  font: 800 25px 'Baloo 2';
+  color: #145a9c;
+}
+
+.champion-box p {
+  margin: 3px 0;
+  font-weight: 800;
+}
+
+/* TOOLS */
 
 .tools {
   display: flex;
@@ -443,7 +494,7 @@ td.score {
 /* INSTRUCTIONS */
 
 .how {
-  background: rgba(255, 240, 207, 0.97);
+  background: rgba(255,240,207,0.97);
   border: 3px solid var(--ink);
   border-radius: 20px;
   padding: 14px 16px;
@@ -516,7 +567,7 @@ td.score {
   }
 
   .bar-row {
-    grid-template-columns: 85px minmax(0, 1fr) 58px;
+    grid-template-columns: 85px minmax(0,1fr) 58px;
     gap: 7px;
   }
 
@@ -526,6 +577,11 @@ td.score {
 
   .f3 {
     display: none;
+  }
+
+  .member-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   body {
@@ -574,7 +630,7 @@ td.score {
 <p class="intro">
   Call one group at a time, enter their group name and
   the scores of the members who played.
-  Blank player rows are ignored automatically!
+  Start with 4 players and add more when needed!
 </p>
 
 <form id="groupForm">
@@ -603,25 +659,33 @@ td.score {
 <h3>
   👥 Player scores
   <span style="font-size:13px;color:#64748b">
-    (up to 10 players)
+    (4 players initially)
   </span>
 </h3>
 
-<span class="hint" style="margin:0">
-  Only fill in players who played
-</span>
+<button
+  class="add-member"
+  type="button"
+  id="addMemberBtn"
+>
+  ➕ Add team member
+</button>
 
 </div>
 
 <div class="member-grid" id="memberGrid"></div>
+
+<p class="hint" id="memberCount">
+  4 player fields available.
+</p>
 
 <button class="submit" type="submit">
   🚀 Save Group Result
 </button>
 
 <p class="hint">
+  Blank rows are ignored automatically.
   Enter at least one complete player name and score.
-  You do not need to fill all 10 rows.
 </p>
 
 </form>
@@ -649,7 +713,7 @@ td.score {
 
 </div>
 
-<!-- LEADERBOARD -->
+<!-- GROUP LEADERBOARD -->
 
 <section class="panel">
 
@@ -703,7 +767,7 @@ td.score {
 </div>
 </section>
 
-<!-- GRAPH -->
+<!-- GROUP GRAPH -->
 
 <section class="panel">
 
@@ -715,15 +779,81 @@ td.score {
 <div class="panel-body">
 
 <p class="hint" style="margin-top:0">
-  This live bar graph compares each group's total points.
-  Longer bars mean higher group scores.
+  Compare the combined points of every group.
+  The longest bar represents the highest group total.
 </p>
 
-<div id="chartList" class="chart-list">
+<div id="groupChart" class="chart-list">
   <div class="empty">
-    Your group comparison graph will appear here
-    after the first result.
+    Your group comparison graph will appear here.
   </div>
+</div>
+
+</div>
+</section>
+
+<!-- INDIVIDUAL GRAPH -->
+
+<section class="panel">
+
+<div class="panel-head purple">
+  <span>🌟</span>
+  <h2>Individual contestant scores</h2>
+</div>
+
+<div class="panel-body">
+
+<div class="champion-box" id="championBox">
+  <div class="crown">👑</div>
+  <strong>No champion yet</strong>
+  <p>Record some player scores to see the highest scorer!</p>
+</div>
+
+<p class="hint" style="margin-top:0">
+  This graph compares every recorded contestant's
+  individual score, regardless of their group.
+  The highest scorer appears first.
+</p>
+
+<div id="individualChart" class="chart-list">
+  <div class="empty">
+    Individual score comparison will appear here.
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- INDIVIDUAL LEADERBOARD -->
+
+<section class="panel">
+
+<div class="panel-head blue">
+  <span>🥇</span>
+  <h2>Individual leaderboard</h2>
+</div>
+
+<div class="panel-body">
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:center">Rank</th>
+  <th>Contestant</th>
+  <th>Group</th>
+  <th>Individual score</th>
+</tr>
+</thead>
+
+<tbody id="playersBody"></tbody>
+</table>
+
+</div>
+
+<div id="emptyPlayers" class="empty">
+  No contestants recorded yet.
 </div>
 
 </div>
@@ -738,18 +868,23 @@ td.score {
 <p>1️⃣ Call one group to play Doodle Jump.</p>
 
 <p>
-2️⃣ Enter the group name, then fill in the names
-and scores of the players who participated.
+2️⃣ Enter the group name and the scores
+of the players who participated.
 </p>
 
 <p>
-3️⃣ Press <b>Save Group Result</b>.
-The website adds the scores automatically.
+3️⃣ Initially, there are 4 player fields.
+Click <b>+ Add team member</b> if more players participate.
 </p>
 
 <p>
-4️⃣ Repeat for the next group.
-The highest total score wins! 🥇
+4️⃣ Press <b>Save Group Result</b>.
+The website calculates the group total automatically.
+</p>
+
+<p>
+5️⃣ Check both graphs to compare group performance
+and identify the highest-scoring individual!
 </p>
 
 </section>
@@ -766,92 +901,81 @@ The highest total score wins! 🥇
 
 <script>
 
-const STORAGE_KEY = "group5-doodle-jump-group-results-v2";
+/* ===================================
+   CONFIGURATION
+=================================== */
 
-const memberGrid = document.getElementById("memberGrid");
-const form = document.getElementById("groupForm");
-const toastEl = document.getElementById("toast");
+const STORAGE_KEY =
+  "group5-doodle-jump-group-results-v2";
+
+const INITIAL_PLAYERS = 4;
+const MAX_PLAYERS = 50;
 
 let groups = [];
+let memberFieldCount = INITIAL_PLAYERS;
+
+const memberGrid =
+  document.getElementById("memberGrid");
+
+const form =
+  document.getElementById("groupForm");
+
+const toastEl =
+  document.getElementById("toast");
+
+const nameInputs = [];
+const scoreInputs = [];
+
+/* ===================================
+   LOAD SAVED DATA
+=================================== */
 
 try {
+
   const saved = JSON.parse(
     localStorage.getItem(STORAGE_KEY) || "[]"
   );
 
-  groups = Array.isArray(saved) ? saved : [];
+  groups = Array.isArray(saved)
+    ? saved.filter(group =>
+        group &&
+        typeof group.id === "string" &&
+        typeof group.name === "string" &&
+        Array.isArray(group.members)
+      ).map(group => {
+
+        const members = group.members.filter(member =>
+          member &&
+          typeof member.name === "string" &&
+          Number.isSafeInteger(Number(member.score)) &&
+          Number(member.score) >= 0
+        ).map(member => ({
+          name: member.name,
+          score: Number(member.score)
+        }));
+
+        return {
+          id: group.id,
+          name: group.name,
+          members,
+          total: members.reduce(
+            (sum, member) => sum + member.score,
+            0
+          )
+        };
+
+      })
+    : [];
 
 } catch {
+
   groups = [];
+
 }
 
-// CREATE 10 OPTIONAL PLAYER INPUT ROWS
-
-for (let i = 1; i <= 10; i++) {
-
-  const row = document.createElement("div");
-
-  row.className = "member-row";
-
-  row.innerHTML = `
-    <span class="member-num">${i}.</span>
-
-    <input
-      class="member-name"
-      maxlength="22"
-      aria-label="Player ${i} name"
-      placeholder="Player name"
-    >
-
-    <input
-      class="member-score"
-      type="number"
-      min="0"
-      max="9999999"
-      step="1"
-      aria-label="Player ${i} score"
-      placeholder="Score"
-    >
-  `;
-
-  memberGrid.appendChild(row);
-}
-
-const nameInputs = [
-  ...document.querySelectorAll(".member-name")
-];
-
-const scoreInputs = [
-  ...document.querySelectorAll(".member-score")
-];
-
-// SAVE DATA
-
-function save() {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(groups)
-    );
-  } catch {
-    showToast("Could not save. Check browser storage.");
-  }
-}
-
-// NOTIFICATION
-
-function showToast(message) {
-
-  toastEl.textContent = message;
-
-  toastEl.classList.add("show");
-
-  setTimeout(() => {
-    toastEl.classList.remove("show");
-  }, 2600);
-}
-
-// SECURITY: ESCAPE USER INPUT
+/* ===================================
+   HELPERS
+=================================== */
 
 function escapeHTML(value) {
 
@@ -866,21 +990,185 @@ function escapeHTML(value) {
 }
 
 function fmt(value) {
+
   return Number(value || 0).toLocaleString();
+
 }
 
-// SORT GROUPS
+function showToast(message) {
 
-function getSortedGroups() {
+  toastEl.textContent = message;
 
-  return [...groups].sort(
-    (a, b) => b.total - a.total ||
-    a.name.localeCompare(b.name)
+  toastEl.classList.add("show");
+
+  setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 2600);
+
+}
+
+function save() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(groups)
+    );
+
+    return true;
+
+  } catch {
+
+    showToast("Could not save. Check browser storage.");
+
+    return false;
+
+  }
+
+}
+
+/* ===================================
+   DYNAMIC PLAYER INPUTS
+=================================== */
+
+function addPlayerField() {
+
+  if (memberFieldCount >= MAX_PLAYERS) {
+
+    showToast(
+      `Maximum of ${MAX_PLAYERS} player fields reached.`
+    );
+
+    return;
+
+  }
+
+  memberFieldCount++;
+
+  const number = memberFieldCount;
+
+  const row = document.createElement("div");
+
+  row.className = "member-row";
+
+  const numberLabel = document.createElement("span");
+  numberLabel.className = "member-num";
+  numberLabel.textContent = number + ".";
+
+  const nameInput = document.createElement("input");
+  nameInput.className = "member-name";
+  nameInput.maxLength = 22;
+  nameInput.placeholder = "Player name";
+  nameInput.setAttribute(
+    "aria-label",
+    `Player ${number} name`
   );
 
+  const scoreInput = document.createElement("input");
+  scoreInput.className = "member-score";
+  scoreInput.type = "number";
+  scoreInput.min = "0";
+  scoreInput.max = "9999999";
+  scoreInput.step = "1";
+  scoreInput.placeholder = "Score";
+  scoreInput.setAttribute(
+    "aria-label",
+    `Player ${number} score`
+  );
+
+  scoreInput.addEventListener(
+    "input",
+    updatePreview
+  );
+
+  row.append(
+    numberLabel,
+    nameInput,
+    scoreInput
+  );
+
+  memberGrid.appendChild(row);
+
+  nameInputs.push(nameInput);
+  scoreInputs.push(scoreInput);
+
+  updateMemberCount();
+
+  nameInput.focus();
+
+  showToast("New player field added!");
+
 }
 
-// LIVE SCORE PREVIEW
+function updateMemberCount() {
+
+  document.getElementById("memberCount").textContent =
+    `${memberFieldCount} player fields available.`;
+
+}
+
+function initializePlayerFields() {
+
+  for (let i = 0; i < INITIAL_PLAYERS; i++) {
+
+    const row = document.createElement("div");
+
+    row.className = "member-row";
+
+    const numberLabel = document.createElement("span");
+    numberLabel.className = "member-num";
+    numberLabel.textContent = (i + 1) + ".";
+
+    const nameInput = document.createElement("input");
+    nameInput.className = "member-name";
+    nameInput.maxLength = 22;
+    nameInput.placeholder = "Player name";
+    nameInput.setAttribute(
+      "aria-label",
+      `Player ${i + 1} name`
+    );
+
+    const scoreInput = document.createElement("input");
+    scoreInput.className = "member-score";
+    scoreInput.type = "number";
+    scoreInput.min = "0";
+    scoreInput.max = "9999999";
+    scoreInput.step = "1";
+    scoreInput.placeholder = "Score";
+    scoreInput.setAttribute(
+      "aria-label",
+      `Player ${i + 1} score`
+    );
+
+    scoreInput.addEventListener(
+      "input",
+      updatePreview
+    );
+
+    row.append(
+      numberLabel,
+      nameInput,
+      scoreInput
+    );
+
+    memberGrid.appendChild(row);
+
+    nameInputs.push(nameInput);
+    scoreInputs.push(scoreInput);
+
+  }
+
+  updateMemberCount();
+
+}
+
+document.getElementById("addMemberBtn")
+  .addEventListener("click", addPlayerField);
+
+/* ===================================
+   LIVE GROUP TOTAL
+=================================== */
 
 function updatePreview() {
 
@@ -893,7 +1181,9 @@ function updatePreview() {
       Number.isSafeInteger(Number(input.value)) &&
       Number(input.value) >= 0
     ) {
+
       total += Number(input.value);
+
     }
 
   });
@@ -903,38 +1193,66 @@ function updatePreview() {
 
 }
 
-scoreInputs.forEach(input => {
-  input.addEventListener("input", updatePreview);
-});
+/* ===================================
+   GROUP SORTING
+=================================== */
 
-// RENDER LEADERBOARD AND GRAPH
+function getSortedGroups() {
 
-function render() {
+  return [...groups].sort(
+    (a, b) =>
+      b.total - a.total ||
+      a.name.localeCompare(b.name)
+  );
+
+}
+
+/* ===================================
+   INDIVIDUAL PLAYER DATA
+=================================== */
+
+function getAllPlayers() {
+
+  const players = [];
+
+  groups.forEach(group => {
+
+    group.members.forEach(member => {
+
+      players.push({
+
+        name: member.name,
+
+        score: member.score,
+
+        group: group.name,
+
+        groupId: group.id
+
+      });
+
+    });
+
+  });
+
+  return players.sort(
+    (a, b) =>
+      b.score - a.score ||
+      a.name.localeCompare(b.name)
+  );
+
+}
+
+/* ===================================
+   GROUP LEADERBOARD
+=================================== */
+
+function renderGroupLeaderboard() {
 
   const sorted = getSortedGroups();
 
-  const totalPlayers = groups.reduce(
-    (sum, group) => sum + group.members.length,
-    0
-  );
-
-  const allPoints = groups.reduce(
-    (sum, group) => sum + group.total,
-    0
-  );
-
-  document.getElementById("groupCount").textContent =
-    fmt(groups.length);
-
-  document.getElementById("playerCount").textContent =
-    fmt(totalPlayers);
-
-  document.getElementById("grandTotal").textContent =
-    fmt(allPoints);
-
-  // LEADERBOARD
-
-  const tbody = document.getElementById("groupsBody");
+  const tbody =
+    document.getElementById("groupsBody");
 
   tbody.innerHTML = sorted.map((group, index) => {
 
@@ -978,64 +1296,246 @@ function render() {
   document.getElementById("emptyGroups").hidden =
     sorted.length > 0;
 
-  // GROUP GRAPH
+}
 
-  const chart = document.getElementById("chartList");
+/* ===================================
+   GROUP SCORE GRAPH
+=================================== */
+
+function renderGroupChart() {
+
+  const sorted = getSortedGroups();
+
+  const chart =
+    document.getElementById("groupChart");
 
   if (!sorted.length) {
 
     chart.innerHTML = `
       <div class="empty">
-        Your group comparison graph will appear here
-        after the first result.
+        Your group comparison graph will appear here.
       </div>
     `;
 
-  } else {
-
-    const max = Math.max(
-      ...sorted.map(group => group.total),
-      1
-    );
-
-    chart.innerHTML = sorted.map(group => {
-
-      const width = group.total === 0
-        ? 0
-        : (group.total / max) * 100;
-
-      return `
-        <div class="bar-row">
-
-          <div class="bar-name">
-            ${escapeHTML(group.name)}
-          </div>
-
-          <div
-            class="bar-track"
-            role="img"
-            aria-label="${escapeHTML(group.name)} scored ${fmt(group.total)} points"
-          >
-            <div
-              class="bar-fill"
-              style="width:${width}%"
-            ></div>
-          </div>
-
-          <div class="bar-value">
-            ${fmt(group.total)}
-          </div>
-
-        </div>
-      `;
-
-    }).join("");
+    return;
 
   }
 
+  const max = Math.max(
+    ...sorted.map(group => group.total),
+    1
+  );
+
+  chart.innerHTML = sorted.map(group => {
+
+    const width =
+      (group.total / max) * 100;
+
+    return `
+      <div class="bar-row">
+
+        <div class="bar-name">
+          ${escapeHTML(group.name)}
+        </div>
+
+        <div class="bar-track">
+          <div
+            class="bar-fill"
+            style="width:${width}%"
+          ></div>
+        </div>
+
+        <div class="bar-value">
+          ${fmt(group.total)}
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
 }
 
-// SUBMIT GROUP RESULT
+/* ===================================
+   INDIVIDUAL SCORE GRAPH
+=================================== */
+
+function renderIndividualChart() {
+
+  const players = getAllPlayers();
+
+  const chart =
+    document.getElementById("individualChart");
+
+  const championBox =
+    document.getElementById("championBox");
+
+  if (!players.length) {
+
+    chart.innerHTML = `
+      <div class="empty">
+        Individual score comparison will appear here.
+      </div>
+    `;
+
+    championBox.innerHTML = `
+      <div class="crown">👑</div>
+      <strong>No champion yet</strong>
+      <p>Record some player scores to see the highest scorer!</p>
+    `;
+
+    return;
+
+  }
+
+  const highestScore = players[0].score;
+
+  const champions = players.filter(
+    player => player.score === highestScore
+  );
+
+  const winnerNames = champions.map(
+    player => escapeHTML(player.name)
+  ).join(", ");
+
+  championBox.innerHTML = `
+    <div class="crown">👑</div>
+    <strong>🏆 ${winnerNames}</strong>
+    <p>Highest individual score</p>
+    <strong>${fmt(highestScore)} points</strong>
+    <p>
+      ${champions.length > 1
+        ? "There is a tie for first place!"
+        : escapeHTML(champions[0].group)}
+    </p>
+  `;
+
+  const max = Math.max(
+    highestScore,
+    1
+  );
+
+  chart.innerHTML = players.map((player, index) => {
+
+    const width =
+      (player.score / max) * 100;
+
+    const isChampion =
+      player.score === highestScore;
+
+    const medal =
+      ["🥇","🥈","🥉"][index] || "";
+
+    return `
+      <div class="bar-row">
+
+        <div class="bar-name">
+
+          ${medal} ${escapeHTML(player.name)}
+
+          <span class="bar-subtitle">
+            ${escapeHTML(player.group)}
+          </span>
+
+        </div>
+
+        <div class="bar-track">
+
+          <div
+            class="bar-fill individual ${isChampion ? "champion" : ""}"
+            style="width:${width}%"
+          ></div>
+
+        </div>
+
+        <div class="bar-value">
+          ${fmt(player.score)}
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
+}
+
+/* ===================================
+   INDIVIDUAL LEADERBOARD
+=================================== */
+
+function renderPlayerLeaderboard() {
+
+  const players = getAllPlayers();
+
+  const tbody =
+    document.getElementById("playersBody");
+
+  tbody.innerHTML = players.map((player, index) => {
+
+    const medal =
+      ["🥇","🥈","🥉"][index] || (index + 1);
+
+    return `
+      <tr>
+
+        <td class="rank">${medal}</td>
+
+        <td>${escapeHTML(player.name)}</td>
+
+        <td>${escapeHTML(player.group)}</td>
+
+        <td class="score">
+          ${fmt(player.score)}
+        </td>
+
+      </tr>
+    `;
+
+  }).join("");
+
+  document.getElementById("emptyPlayers").hidden =
+    players.length > 0;
+
+}
+
+/* ===================================
+   GENERAL RENDER
+=================================== */
+
+function render() {
+
+  const totalPlayers = groups.reduce(
+    (sum, group) => sum + group.members.length,
+    0
+  );
+
+  const allPoints = groups.reduce(
+    (sum, group) => sum + group.total,
+    0
+  );
+
+  document.getElementById("groupCount").textContent =
+    fmt(groups.length);
+
+  document.getElementById("playerCount").textContent =
+    fmt(totalPlayers);
+
+  document.getElementById("grandTotal").textContent =
+    fmt(allPoints);
+
+  renderGroupLeaderboard();
+
+  renderGroupChart();
+
+  renderIndividualChart();
+
+  renderPlayerLeaderboard();
+
+}
+
+/* ===================================
+   SUBMIT GROUP RESULT
+=================================== */
 
 form.addEventListener("submit", event => {
 
@@ -1045,23 +1545,26 @@ form.addEventListener("submit", event => {
     document.getElementById("groupName").value.trim();
 
   if (!groupName) {
+
     showToast("Please enter a group name.");
+
     return;
+
   }
 
   const members = [];
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < memberFieldCount; i++) {
 
     const name = nameInputs[i].value.trim();
 
     const scoreText = scoreInputs[i].value.trim();
 
-    // EMPTY ROWS ARE OPTIONAL
+    // Ignore completely empty rows
 
     if (!name && !scoreText) continue;
 
-    // REQUIRE BOTH NAME AND SCORE
+    // Require both name and score
 
     if (!name || !scoreText) {
 
@@ -1070,13 +1573,15 @@ form.addEventListener("submit", event => {
       );
 
       return;
+
     }
 
     const score = Number(scoreText);
 
     if (
       !Number.isSafeInteger(score) ||
-      score < 0
+      score < 0 ||
+      score > 9999999
     ) {
 
       showToast(
@@ -1084,6 +1589,7 @@ form.addEventListener("submit", event => {
       );
 
       return;
+
     }
 
     members.push({
@@ -1093,21 +1599,15 @@ form.addEventListener("submit", event => {
 
   }
 
-  if (members.length === 0) {
+  if (!members.length) {
 
     showToast(
       "Enter at least one player's name and score."
     );
 
     return;
+
   }
-
-  const total = members.reduce(
-    (sum, member) => sum + member.score,
-    0
-  );
-
-  // CHECK WHETHER GROUP ALREADY EXISTS
 
   const existing = groups.find(
     group =>
@@ -1117,6 +1617,8 @@ form.addEventListener("submit", event => {
 
   if (existing) {
 
+    // ADD NEW PLAYERS TO EXISTING GROUP
+
     existing.members.push(...members);
 
     existing.total = existing.members.reduce(
@@ -1124,13 +1626,13 @@ form.addEventListener("submit", event => {
       0
     );
 
-    existing.updatedAt = Date.now();
-
     showToast(
-      `Added ${members.length} player(s) to ${groupName}. Total updated!`
+      `Added ${members.length} player(s) to ${groupName}!`
     );
 
   } else {
+
+    // CREATE NEW GROUP
 
     groups.push({
 
@@ -1144,23 +1646,35 @@ form.addEventListener("submit", event => {
 
       members,
 
-      total,
-
-      createdAt: Date.now()
+      total: members.reduce(
+        (sum, member) => sum + member.score,
+        0
+      )
 
     });
 
     showToast(
-      `🎉 ${groupName} added with ${fmt(total)} points!`
+      `🎉 ${groupName} added successfully!`
     );
 
   }
 
-  save();
+  if (!save()) return;
 
   render();
 
+  // Reset to the original 4 player fields
+
   form.reset();
+
+  memberGrid.innerHTML = "";
+
+  nameInputs.length = 0;
+  scoreInputs.length = 0;
+
+  memberFieldCount = INITIAL_PLAYERS;
+
+  initializePlayerFields();
 
   updatePreview();
 
@@ -1168,7 +1682,9 @@ form.addEventListener("submit", event => {
 
 });
 
-// REMOVE GROUP
+/* ===================================
+   REMOVE GROUP
+=================================== */
 
 document.getElementById("groupsBody")
 .addEventListener("click", event => {
@@ -1193,24 +1709,31 @@ document.getElementById("groupsBody")
       item => item.id !== button.dataset.id
     );
 
-    save();
+    if (save()) {
 
-    render();
+      render();
 
-    showToast("Group result removed.");
+      showToast("Group result removed.");
+
+    }
 
   }
 
 });
 
-// CLEAR ALL RESULTS
+/* ===================================
+   CLEAR ALL RESULTS
+=================================== */
 
 document.getElementById("clearBtn")
 .addEventListener("click", () => {
 
   if (!groups.length) {
+
     showToast("There are no results to clear.");
+
     return;
+
   }
 
   if (
@@ -1219,35 +1742,52 @@ document.getElementById("clearBtn")
     )
   ) {
 
+    const previousGroups = groups;
+
     groups = [];
 
-    save();
+    if (save()) {
 
-    render();
+      render();
 
-    showToast("All group results cleared.");
+      showToast("All group results cleared.");
+
+    } else {
+
+      groups = previousGroups;
+
+      render();
+
+    }
 
   }
 
 });
 
-// EXPORT CSV
+/* ===================================
+   EXPORT CSV
+=================================== */
 
 document.getElementById("exportBtn")
 .addEventListener("click", () => {
 
   if (!groups.length) {
+
     showToast("No group results to export yet.");
+
     return;
+
   }
 
   const rows = [
+
     [
       "Group",
       "Player Name",
       "Player Score",
       "Group Total"
     ]
+
   ];
 
   getSortedGroups().forEach(group => {
@@ -1255,10 +1795,15 @@ document.getElementById("exportBtn")
     group.members.forEach(member => {
 
       rows.push([
+
         group.name,
+
         member.name,
+
         member.score,
+
         group.total
+
       ]);
 
     });
@@ -1266,14 +1811,21 @@ document.getElementById("exportBtn")
   });
 
   const csv = rows.map(row =>
+
     row.map(value =>
+
       `"${String(value).replace(/"/g, '""')}"`
+
     ).join(",")
+
   ).join("\r\n");
 
   const blob = new Blob(
+
     ["\uFEFF" + csv],
+
     { type: "text/csv;charset=utf-8" }
+
   );
 
   const url = URL.createObjectURL(blob);
@@ -1289,13 +1841,19 @@ document.getElementById("exportBtn")
 
   URL.revokeObjectURL(url);
 
-  showToast("CSV downloaded.");
+  showToast("CSV downloaded!");
 
 });
 
-// INITIAL LOAD
+/* ===================================
+   INITIALIZE WEBSITE
+=================================== */
+
+initializePlayerFields();
 
 render();
+
+updatePreview();
 
 </script>
 
